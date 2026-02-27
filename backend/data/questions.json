@@ -1,0 +1,434 @@
+[
+  {
+    "id": "q1",
+    "category": "Office Antics",
+    "question": "Name something in the office that mysteriously disappears.",
+    "options": [
+      { "id": "q1o1", "text": "Pens", "points": 35 },
+      { "id": "q1o2", "text": "Snacks", "points": 30 },
+      { "id": "q1o3", "text": "Chargers", "points": 20 },
+      { "id": "q1o4", "text": "Sticky notes", "points": 10 },
+      { "id": "q1o5", "text": "Mugs", "points": 5 }
+    ]
+  },
+  {
+    "id": "q2",
+    "category": "Office Antics",
+    "question": "Name something that gets blamed for office chaos.",
+    "options": [
+      { "id": "q2o1", "text": "The printer", "points": 32 },
+      { "id": "q2o2", "text": "The calendar", "points": 25 },
+      { "id": "q2o3", "text": "The group chat", "points": 20 },
+      { "id": "q2o4", "text": "The office Wi-Fi", "points": 13 },
+      { "id": "q2o5", "text": "The mysterious intern", "points": 10 }
+    ]
+  },
+  {
+    "id": "q3",
+    "category": "Office Antics",
+    "question": "Name a harmless prank people pull at work.",
+    "options": [
+      { "id": "q3o1", "text": "Switching keyboard keys", "points": 30 },
+      { "id": "q3o2", "text": "Post-it explosions", "points": 25 },
+      { "id": "q3o3", "text": "Fake calendar invites", "points": 20 },
+      { "id": "q3o4", "text": "Googly eyes everywhere", "points": 15 },
+      { "id": "q3o5", "text": "Desk swap", "points": 10 }
+    ]
+  },
+  {
+    "id": "q4",
+    "category": "Meeting Madness",
+    "question": "Name a reason a meeting could have been an email.",
+    "options": [
+      { "id": "q4o1", "text": "Status updates", "points": 40 },
+      { "id": "q4o2", "text": "Scheduling another meeting", "points": 25 },
+      { "id": "q4o3", "text": "Quick approvals", "points": 20 },
+      { "id": "q4o4", "text": "Sharing slides", "points": 10 },
+      { "id": "q4o5", "text": "Icebreakers", "points": 5 }
+    ]
+  },
+  {
+    "id": "q5",
+    "category": "Meeting Madness",
+    "question": "Name something people do in meetings instead of listening.",
+    "options": [
+      { "id": "q5o1", "text": "Reply to email", "points": 30 },
+      { "id": "q5o2", "text": "Doodle", "points": 25 },
+      { "id": "q5o3", "text": "Shop online", "points": 20 },
+      { "id": "q5o4", "text": "Plan lunch", "points": 15 },
+      { "id": "q5o5", "text": "Scroll memes", "points": 10 }
+    ]
+  },
+  {
+    "id": "q6",
+    "category": "Meeting Madness",
+    "question": "Name a phrase that instantly makes a meeting longer.",
+    "options": [
+      { "id": "q6o1", "text": "\"Quick question\"", "points": 30 },
+      { "id": "q6o2", "text": "\"Let's table this\"", "points": 25 },
+      { "id": "q6o3", "text": "\"One more thing\"", "points": 20 },
+      { "id": "q6o4", "text": "\"Can we circle back\"", "points": 15 },
+      { "id": "q6o5", "text": "\"Deep dive\"", "points": 10 }
+    ]
+  },
+  {
+    "id": "q7",
+    "category": "Remote Life",
+    "question": "Name a thing you pretend isn't happening during a video call.",
+    "options": [
+      { "id": "q7o1", "text": "Delivery doorbell", "points": 30 },
+      { "id": "q7o2", "text": "Pet cameo", "points": 25 },
+      { "id": "q7o3", "text": "Construction noise", "points": 20 },
+      { "id": "q7o4", "text": "Family member in the background", "points": 15 },
+      { "id": "q7o5", "text": "Loud typing", "points": 10 }
+    ]
+  },
+  {
+    "id": "q8",
+    "category": "Remote Life",
+    "question": "Name a home office upgrade people brag about.",
+    "options": [
+      { "id": "q8o1", "text": "Standing desk", "points": 30 },
+      { "id": "q8o2", "text": "Ultra-wide monitor", "points": 25 },
+      { "id": "q8o3", "text": "Ergonomic chair", "points": 20 },
+      { "id": "q8o4", "text": "Ring light", "points": 15 },
+      { "id": "q8o5", "text": "Noise-canceling headphones", "points": 10 }
+    ]
+  },
+  {
+    "id": "q9",
+    "category": "Remote Life",
+    "question": "Name something you mute when the boss talks.",
+    "options": [
+      { "id": "q9o1", "text": "Your mic", "points": 40 },
+      { "id": "q9o2", "text": "Your camera", "points": 25 },
+      { "id": "q9o3", "text": "Your excitement", "points": 20 },
+      { "id": "q9o4", "text": "Your notifications", "points": 10 },
+      { "id": "q9o5", "text": "Your coworker in the room", "points": 5 }
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "Coffee Corner",
+    "question": "Name a sign that someone is \"coffee desperate\".",
+    "options": [
+      { "id": "q10o1", "text": "Drinks it black even though they hate it", "points": 35 },
+      { "id": "q10o2", "text": "Brews a third cup before noon", "points": 25 },
+      { "id": "q10o3", "text": "Uses instant coffee", "points": 20 },
+      { "id": "q10o4", "text": "Steals someone else's pod", "points": 12 },
+      { "id": "q10o5", "text": "Sniffs the beans", "points": 8 }
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "Coffee Corner",
+    "question": "Name a coffee order that screams \"main character\".",
+    "options": [
+      { "id": "q11o1", "text": "Oat milk latte", "points": 30 },
+      { "id": "q11o2", "text": "Triple espresso", "points": 25 },
+      { "id": "q11o3", "text": "Iced caramel something", "points": 20 },
+      { "id": "q11o4", "text": "Whatever is seasonal", "points": 15 },
+      { "id": "q11o5", "text": "Decaf (plot twist)", "points": 10 }
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "Coffee Corner",
+    "question": "Name an office coffee problem.",
+    "options": [
+      { "id": "q12o1", "text": "Empty pot", "points": 35 },
+      { "id": "q12o2", "text": "No filters", "points": 25 },
+      { "id": "q12o3", "text": "Someone used all the pods", "points": 20 },
+      { "id": "q12o4", "text": "Mystery flavor", "points": 12 },
+      { "id": "q12o5", "text": "It tastes burnt", "points": 8 }
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "Desk Drama",
+    "question": "Name something on a coworker's desk that makes you jealous.",
+    "options": [
+      { "id": "q13o1", "text": "Mechanical keyboard", "points": 30 },
+      { "id": "q13o2", "text": "Fancy chair", "points": 25 },
+      { "id": "q13o3", "text": "Ultra-wide monitor", "points": 20 },
+      { "id": "q13o4", "text": "Snack stash", "points": 15 },
+      { "id": "q13o5", "text": "Plant that is somehow alive", "points": 10 }
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "Desk Drama",
+    "question": "Name something that makes you abandon your desk.",
+    "options": [
+      { "id": "q14o1", "text": "Free food", "points": 40 },
+      { "id": "q14o2", "text": "Fire drill", "points": 25 },
+      { "id": "q14o3", "text": "Office dog", "points": 15 },
+      { "id": "q14o4", "text": "Coffee run", "points": 12 },
+      { "id": "q14o5", "text": "A surprise visitor", "points": 8 }
+    ]
+  },
+  {
+    "id": "q15",
+    "category": "Desk Drama",
+    "question": "Name something you hide when someone walks by your desk.",
+    "options": [
+      { "id": "q15o1", "text": "Shopping tab", "points": 30 },
+      { "id": "q15o2", "text": "That meme", "points": 25 },
+      { "id": "q15o3", "text": "A game", "points": 20 },
+      { "id": "q15o4", "text": "Your snacks", "points": 15 },
+      { "id": "q15o5", "text": "Your camera feed", "points": 10 }
+    ]
+  },
+  {
+    "id": "q16",
+    "category": "Productivity Theater",
+    "question": "Name a thing people do to look busy.",
+    "options": [
+      { "id": "q16o1", "text": "Walk fast with a laptop", "points": 35 },
+      { "id": "q16o2", "text": "Type aggressively", "points": 25 },
+      { "id": "q16o3", "text": "Carry a notebook everywhere", "points": 20 },
+      { "id": "q16o4", "text": "Schedule back-to-back meetings", "points": 12 },
+      { "id": "q16o5", "text": "Open three monitors of dashboards", "points": 8 }
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "Productivity Theater",
+    "question": "Name a classic \"I'm working\" disguise.",
+    "options": [
+      { "id": "q17o1", "text": "Spreadsheet tab", "points": 35 },
+      { "id": "q17o2", "text": "Headphones on", "points": 25 },
+      { "id": "q17o3", "text": "A very serious face", "points": 20 },
+      { "id": "q17o4", "text": "Timers everywhere", "points": 12 },
+      { "id": "q17o5", "text": "Mysterious charts", "points": 8 }
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "Productivity Theater",
+    "question": "Name a browser tab you instantly close.",
+    "options": [
+      { "id": "q18o1", "text": "Vacation planning", "points": 30 },
+      { "id": "q18o2", "text": "Streaming service", "points": 25 },
+      { "id": "q18o3", "text": "Online shopping", "points": 20 },
+      { "id": "q18o4", "text": "Social media", "points": 15 },
+      { "id": "q18o5", "text": "Food delivery", "points": 10 }
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "Lunch League",
+    "question": "Name a lunch option that always wins the office vote.",
+    "options": [
+      { "id": "q19o1", "text": "Pizza", "points": 40 },
+      { "id": "q19o2", "text": "Tacos", "points": 25 },
+      { "id": "q19o3", "text": "Sushi", "points": 15 },
+      { "id": "q19o4", "text": "Burgers", "points": 12 },
+      { "id": "q19o5", "text": "Salad bar", "points": 8 }
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "Lunch League",
+    "question": "Name a lunch meeting red flag.",
+    "options": [
+      { "id": "q20o1", "text": "No food", "points": 35 },
+      { "id": "q20o2", "text": "Starts at noon sharp", "points": 25 },
+      { "id": "q20o3", "text": "Ends at 1:30", "points": 20 },
+      { "id": "q20o4", "text": "Vague agenda", "points": 12 },
+      { "id": "q20o5", "text": "Back-to-back calls", "points": 8 }
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "Lunch League",
+    "question": "Name a snack that disappears first.",
+    "options": [
+      { "id": "q21o1", "text": "Chips", "points": 30 },
+      { "id": "q21o2", "text": "Cookies", "points": 25 },
+      { "id": "q21o3", "text": "Chocolate", "points": 20 },
+      { "id": "q21o4", "text": "Fruit cups", "points": 15 },
+      { "id": "q21o5", "text": "Granola bars", "points": 10 }
+    ]
+  },
+  {
+    "id": "q22",
+    "category": "Email Energy",
+    "question": "Name a phrase that makes an email feel ominous.",
+    "options": [
+      { "id": "q22o1", "text": "\"Quick sync\"", "points": 35 },
+      { "id": "q22o2", "text": "\"As discussed\"", "points": 25 },
+      { "id": "q22o3", "text": "\"Circling back\"", "points": 20 },
+      { "id": "q22o4", "text": "\"See attached\"", "points": 12 },
+      { "id": "q22o5", "text": "\"Please advise\"", "points": 8 }
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "Email Energy",
+    "question": "Name a subject line that screams panic.",
+    "options": [
+      { "id": "q23o1", "text": "Urgent", "points": 35 },
+      { "id": "q23o2", "text": "Need ASAP", "points": 25 },
+      { "id": "q23o3", "text": "Following up", "points": 20 },
+      { "id": "q23o4", "text": "Quick favor", "points": 12 },
+      { "id": "q23o5", "text": "Please confirm", "points": 8 }
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "Email Energy",
+    "question": "Name a thing you rewrite three times before sending.",
+    "options": [
+      { "id": "q24o1", "text": "Feedback", "points": 30 },
+      { "id": "q24o2", "text": "Schedule ask", "points": 25 },
+      { "id": "q24o3", "text": "Apology", "points": 20 },
+      { "id": "q24o4", "text": "A joke", "points": 15 },
+      { "id": "q24o5", "text": "A resignation draft", "points": 10 }
+    ]
+  },
+  {
+    "id": "q25",
+    "category": "Office Lore",
+    "question": "Name a thing that becomes legendary in an office.",
+    "options": [
+      { "id": "q25o1", "text": "The one broken chair", "points": 30 },
+      { "id": "q25o2", "text": "A legendary typo in an email", "points": 25 },
+      { "id": "q25o3", "text": "The fridge mystery", "points": 20 },
+      { "id": "q25o4", "text": "A prank that went too far", "points": 15 },
+      { "id": "q25o5", "text": "The unofficial office pet", "points": 10 }
+    ]
+  },
+  {
+    "id": "q26",
+    "category": "Office Lore",
+    "question": "Name an office myth everyone believes.",
+    "options": [
+      { "id": "q26o1", "text": "\"The CEO reads everything\"", "points": 30 },
+      { "id": "q26o2", "text": "\"The snack budget is unlimited\"", "points": 25 },
+      { "id": "q26o3", "text": "\"The printer has feelings\"", "points": 20 },
+      { "id": "q26o4", "text": "\"No meetings Friday\"", "points": 15 },
+      { "id": "q26o5", "text": "\"The Wi-Fi lives in the ceiling\"", "points": 10 }
+    ]
+  },
+  {
+    "id": "q27",
+    "category": "Office Lore",
+    "question": "Name something that causes office superstition.",
+    "options": [
+      { "id": "q27o1", "text": "A specific meeting room", "points": 30 },
+      { "id": "q27o2", "text": "The flickering light", "points": 25 },
+      { "id": "q27o3", "text": "Friday launch", "points": 20 },
+      { "id": "q27o4", "text": "The cursed mug", "points": 15 },
+      { "id": "q27o5", "text": "The haunted elevator", "points": 10 }
+    ]
+  },
+  {
+    "id": "q28",
+    "category": "Tech Troubles",
+    "question": "Name something you blame when a demo fails.",
+    "options": [
+      { "id": "q28o1", "text": "Wi-Fi", "points": 35 },
+      { "id": "q28o2", "text": "VPN", "points": 25 },
+      { "id": "q28o3", "text": "Browser cache", "points": 20 },
+      { "id": "q28o4", "text": "Staging environment", "points": 12 },
+      { "id": "q28o5", "text": "\"It worked on my machine\"", "points": 8 }
+    ]
+  },
+  {
+    "id": "q29",
+    "category": "Tech Troubles",
+    "question": "Name a device that always needs updates at the worst time.",
+    "options": [
+      { "id": "q29o1", "text": "Laptop", "points": 35 },
+      { "id": "q29o2", "text": "Phone", "points": 25 },
+      { "id": "q29o3", "text": "Conference room tablet", "points": 20 },
+      { "id": "q29o4", "text": "Printer", "points": 12 },
+      { "id": "q29o5", "text": "Video call hardware", "points": 8 }
+    ]
+  },
+  {
+    "id": "q30",
+    "category": "Tech Troubles",
+    "question": "Name a tech issue you pretend isn't happening.",
+    "options": [
+      { "id": "q30o1", "text": "Lagging video", "points": 30 },
+      { "id": "q30o2", "text": "Frozen screen", "points": 25 },
+      { "id": "q30o3", "text": "Echo", "points": 20 },
+      { "id": "q30o4", "text": "No audio", "points": 15 },
+      { "id": "q30o5", "text": "You were on mute", "points": 10 }
+    ]
+  },
+  {
+    "id": "q31",
+    "category": "Office Parties",
+    "question": "Name a party activity people secretly dread.",
+    "options": [
+      { "id": "q31o1", "text": "Icebreaker games", "points": 30 },
+      { "id": "q31o2", "text": "Karaoke", "points": 25 },
+      { "id": "q31o3", "text": "Team talent show", "points": 20 },
+      { "id": "q31o4", "text": "Forced dancing", "points": 15 },
+      { "id": "q31o5", "text": "Trivia about executives", "points": 10 }
+    ]
+  },
+  {
+    "id": "q32",
+    "category": "Office Parties",
+    "question": "Name the first excuse people use to leave early.",
+    "options": [
+      { "id": "q32o1", "text": "\"I have a call\"", "points": 35 },
+      { "id": "q32o2", "text": "\"My dog is waiting\"", "points": 25 },
+      { "id": "q32o3", "text": "\"Traffic\"", "points": 20 },
+      { "id": "q32o4", "text": "\"Gym class\"", "points": 12 },
+      { "id": "q32o5", "text": "\"Family thing\"", "points": 8 }
+    ]
+  },
+  {
+    "id": "q33",
+    "category": "Office Parties",
+    "question": "Name a thing that makes an office party memorable.",
+    "options": [
+      { "id": "q33o1", "text": "Photo booth", "points": 30 },
+      { "id": "q33o2", "text": "Live DJ", "points": 25 },
+      { "id": "q33o3", "text": "Unexpected theme", "points": 20 },
+      { "id": "q33o4", "text": "Epic raffle prizes", "points": 15 },
+      { "id": "q33o5", "text": "Mocktail bar", "points": 10 }
+    ]
+  },
+  {
+    "id": "q34",
+    "category": "Calendar Chaos",
+    "question": "Name a time of day when meetings should be illegal.",
+    "options": [
+      { "id": "q34o1", "text": "Friday 4 PM", "points": 40 },
+      { "id": "q34o2", "text": "Monday 9 AM", "points": 25 },
+      { "id": "q34o3", "text": "Lunch hour", "points": 15 },
+      { "id": "q34o4", "text": "Right before end of day", "points": 12 },
+      { "id": "q34o5", "text": "Any time after 5 PM", "points": 8 }
+    ]
+  },
+  {
+    "id": "q35",
+    "category": "Calendar Chaos",
+    "question": "Name a calendar invite you instantly decline.",
+    "options": [
+      { "id": "q35o1", "text": "7 AM meeting", "points": 35 },
+      { "id": "q35o2", "text": "Friday 5 PM", "points": 25 },
+      { "id": "q35o3", "text": "Weekend sync", "points": 20 },
+      { "id": "q35o4", "text": "All-hands rehearsal", "points": 12 },
+      { "id": "q35o5", "text": "\"Quick check-in\"", "points": 8 }
+    ]
+  },
+  {
+    "id": "q36",
+    "category": "Calendar Chaos",
+    "question": "Name a reason your calendar looks like Tetris.",
+    "options": [
+      { "id": "q36o1", "text": "Back-to-back calls", "points": 35 },
+      { "id": "q36o2", "text": "Too many projects", "points": 25 },
+      { "id": "q36o3", "text": "Time zone chaos", "points": 20 },
+      { "id": "q36o4", "text": "Meeting-heavy team", "points": 12 },
+      { "id": "q36o5", "text": "No focus time", "points": 8 }
+    ]
+  }
+]
