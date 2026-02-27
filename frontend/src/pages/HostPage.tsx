@@ -28,6 +28,7 @@ export default function HostPage() {
   const [autoRotate, setAutoRotate] = useState(true);
   const [totalRounds, setTotalRounds] = useState(3);
   const [soundOn, setSoundOn] = useState(isSoundEnabled());
+  const [answerToast, setAnswerToast] = useState<string | null>(null);
   const lastScores = useRef<Record<string, number>>({});
 
   useEffect(() => {
@@ -72,6 +73,19 @@ export default function HostPage() {
       }
     });
   }, [socket]);
+
+  useEffect(() => {
+    socket.on("answer:result", (payload: { status: string; playerId: string }) => {
+      if (!room) return;
+      const player = room.players.find((p) => p.id === payload.playerId);
+      if (payload.status === "correct") {
+        setAnswerToast(`${player?.name || "Player"} scored!`);
+      } else {
+        setAnswerToast(`${player?.name || "Player"} struck out.`);
+      }
+      setTimeout(() => setAnswerToast(null), 1800);
+    });
+  }, [socket, room]);
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_BACKEND_URL || "http://localhost:3001"}/questions`)
@@ -211,6 +225,7 @@ export default function HostPage() {
         <section className="panel">
           <h2>Lobby & teams</h2>
           <div className="stack">
+            <div className="tip">Tip: Keep teams balanced and rename them for extra fun.</div>
             <div className="row">
               <input
                 value={teamName}
@@ -251,6 +266,7 @@ export default function HostPage() {
         <section className="panel">
           <h2>Round controls</h2>
           <div className="stack">
+            <div className="tip">Tip: Auto-rotate categories for variety. Answers are auto-scored.</div>
             <label>
               Total rounds
               <input
@@ -401,6 +417,10 @@ export default function HostPage() {
             </div>
           </div>
         </div>
+        <div className="tip-row">
+          <div className="tip">Tip: Accept a buzz and the player types the answer to score.</div>
+          <div className="tip">Tip: Wrong answers auto-add a strike.</div>
+        </div>
         {room.game.question ? (
           <OptionGrid
             options={room.game.question.options}
@@ -456,6 +476,7 @@ export default function HostPage() {
             })}
           </div>
         </div>
+        {answerToast && <div className="toast">{answerToast}</div>}
       </section>
     </div>
   );

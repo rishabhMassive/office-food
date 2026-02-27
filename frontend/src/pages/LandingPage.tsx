@@ -45,6 +45,11 @@ export default function LandingPage() {
           Play a bright, hilarious, fast-paced team game inspired by Family Feud. The host runs the show, the
           teams battle for points, and the confetti never sleeps.
         </p>
+        <div className="row">
+          <button className="ghost" onClick={() => navigate("/how-to-play")}>
+            How to play
+          </button>
+        </div>
       </div>
 
       <div className="panel-grid">

@@ -35,6 +35,24 @@ function makeKey() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+function normalizeAnswer(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function matchesOption(answer, optionText) {
+  const normalizedAnswer = normalizeAnswer(answer);
+  const normalizedOption = normalizeAnswer(optionText);
+  if (!normalizedAnswer || !normalizedOption) return false;
+  if (normalizedAnswer === normalizedOption) return true;
+  if (normalizedAnswer.length >= 3 && normalizedOption.includes(normalizedAnswer)) return true;
+  if (normalizedOption.length >= 3 && normalizedAnswer.includes(normalizedOption)) return true;
+  return false;
+}
+
 function pickQuestion({ category, excludeIds } = {}) {
   const pool = questionBank.filter((q) => {
     const okCategory = category ? q.category === category : true;
@@ -166,9 +184,16 @@ function startTurnTimer(room, seconds) {
       clearInterval(room.turnTimerInterval);
       room.turnTimerInterval = null;
       io.to(room.code).emit("turn_timer:ended", { roomCode: room.code });
+      room.game.currentPlayerId = null;
     }
     broadcastRoom(room.code);
   }, 1000);
+}
+
+function stopTurnTimer(room) {
+  if (room.turnTimerInterval) clearInterval(room.turnTimerInterval);
+  room.turnTimerInterval = null;
+  room.game.turnTimer.running = false;
 }
 
 loadRooms();
@@ -284,6 +309,49 @@ io.on("connection", (socket) => {
       room.game.buzzQueue.push(socket.id);
       broadcastRoom(roomCode);
     }
+  });
+
+  socket.on("player:submit_answer", ({ roomCode, answer }) => {
+    const room = rooms.get(roomCode);
+    if (!room) return;
+    if (room.game.currentPlayerId !== socket.id) return;
+    if (!room.game.question || room.game.phase !== "playing") return;
+
+    const question = room.game.question;
+    const matched = question.options.find(
+      (opt) => matchesOption(answer, opt.text) && !room.game.revealedOptionIds.includes(opt.id)
+    );
+
+    const team = room.teams.get(room.game.currentTeamId);
+    if (matched) {
+      room.game.revealedOptionIds.push(matched.id);
+      if (team) {
+        const multiplier = room.game.scoreMultiplier || 1;
+        team.score += matched.points * multiplier;
+      }
+      io.to(roomCode).emit("answer:result", {
+        status: "correct",
+        playerId: socket.id,
+        teamId: team?.id || null,
+        optionId: matched.id,
+        optionText: matched.text,
+        points: matched.points
+      });
+    } else {
+      if (team) team.strikes += 1;
+      io.to(roomCode).emit("answer:result", {
+        status: "wrong",
+        playerId: socket.id,
+        teamId: team?.id || null,
+        optionId: null,
+        optionText: null,
+        points: 0
+      });
+    }
+
+    room.game.currentPlayerId = null;
+    stopTurnTimer(room);
+    broadcastRoom(roomCode);
   });
 
   socket.on("host:accept_buzz", ({ roomCode, playerId }) => {
@@ -462,6 +530,13 @@ io.on("connection", (socket) => {
     broadcastRoom(roomCode);
   });
 
+  socket.on("host:stop_turn_timer", ({ roomCode }) => {
+    const room = rooms.get(roomCode);
+    if (!room || room.hostId !== socket.id) return;
+    stopTurnTimer(room);
+    broadcastRoom(roomCode);
+  });
+
   socket.on("host:set_rounds", ({ roomCode, totalRounds }) => {
     const room = rooms.get(roomCode);
     if (!room || room.hostId !== socket.id) return;
@@ -477,15 +552,6 @@ io.on("connection", (socket) => {
     if (room.game.round < room.game.totalRounds) {
       room.game.round += 1;
     }
-    broadcastRoom(roomCode);
-  });
-
-  socket.on("host:stop_turn_timer", ({ roomCode }) => {
-    const room = rooms.get(roomCode);
-    if (!room || room.hostId !== socket.id) return;
-    if (room.turnTimerInterval) clearInterval(room.turnTimerInterval);
-    room.turnTimerInterval = null;
-    room.game.turnTimer.running = false;
     broadcastRoom(roomCode);
   });
 
@@ -535,6 +601,7 @@ io.on("connection", (socket) => {
         }
         if (room.game.currentPlayerId === socket.id) {
           room.game.currentPlayerId = null;
+          stopTurnTimer(room);
         }
         broadcastRoom(code);
         break;

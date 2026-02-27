@@ -5,7 +5,7 @@ import OptionGrid from "../components/OptionGrid";
 import Scoreboard from "../components/Scoreboard";
 import Timer from "../components/Timer";
 import { bindRoomEvents, getSocket } from "../lib/socket";
-import { isSoundEnabled, playAccept, playBuzz, setSoundEnabled } from "../lib/sound";
+import { isSoundEnabled, playAccept, playBuzz, playStrike, setSoundEnabled } from "../lib/sound";
 import type { RoomState, Team } from "../lib/types";
 
 export default function PlayerPage() {
@@ -18,6 +18,8 @@ export default function PlayerPage() {
   const [pendingName, setPendingName] = useState("");
   const [myId, setMyId] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(isSoundEnabled());
+  const [answerText, setAnswerText] = useState("");
+  const [answerStatus, setAnswerStatus] = useState<string | null>(null);
   const lastScores = useRef<Record<string, number>>({});
   const lastAnswering = useRef<string | null>(null);
 
@@ -27,6 +29,16 @@ export default function PlayerPage() {
       onRoomJoined: (updated) => setRoom(updated)
     });
   }, [socket]);
+
+  useEffect(() => {
+    socket.on("answer:result", (payload: { status: string; playerId: string }) => {
+      if (payload.playerId === myId) {
+        setAnswerStatus(payload.status);
+        if (payload.status === "wrong") playStrike();
+        if (payload.status === "correct") playAccept();
+      }
+    });
+  }, [socket, myId]);
 
   useEffect(() => {
     if (socket.id) setMyId(socket.id);
@@ -113,10 +125,18 @@ export default function PlayerPage() {
   const currentPlayer = room.players.find((p) => p.id === room.game.currentPlayerId) || null;
   const queueIndex = myId ? room.game.buzzQueue.indexOf(myId) : -1;
   const canBuzz = room.game.phase === "playing" && room.game.question;
+  const isMyTurn = myId && room.game.currentPlayerId === myId;
 
   const buzzIn = () => {
     playBuzz();
     socket.emit("player:buzz", { roomCode: room.code });
+  };
+
+  const submitAnswer = () => {
+    const value = answerText.trim();
+    if (!value) return;
+    socket.emit("player:submit_answer", { roomCode: room.code, answer: value });
+    setAnswerText("");
   };
 
   return (
@@ -147,6 +167,7 @@ export default function PlayerPage() {
       <div className="layout-grid">
         <section className="panel">
           <h2>Your team</h2>
+          <div className="tip">Tip: If you’re not assigned, wait for the host to drag you in.</div>
           {!myTeam ? (
             <div className="muted">Waiting for the host to assign you to a team.</div>
           ) : (
@@ -183,6 +204,25 @@ export default function PlayerPage() {
               {queueIndex >= 0 ? `Buzzed! (#${queueIndex + 1})` : "Buzz in"}
             </button>
             {queueIndex >= 0 && <span className="muted">You're in the queue. Stay ready!</span>}
+            {!room.game.question && <span className="muted">Tip: Use this time to hype your team.</span>}
+            {isMyTurn && (
+              <div className="answer-box">
+                <input
+                  value={answerText}
+                  onChange={(event) => setAnswerText(event.target.value)}
+                  placeholder="Type your answer..."
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") submitAnswer();
+                  }}
+                />
+                <button className="cta" onClick={submitAnswer}>
+                  Submit answer
+                </button>
+                <div className="muted">Auto-scoring is on. One answer per turn.</div>
+              </div>
+            )}
+            {answerStatus === "correct" && <div className="toast">Correct! Points added.</div>}
+            {answerStatus === "wrong" && <div className="toast">Wrong answer. Strike added.</div>}
           </div>
         </section>
 
@@ -195,6 +235,10 @@ export default function PlayerPage() {
               <span className="meta-chip">Round {room.game.round} / {room.game.totalRounds}</span>
               <span className="meta-chip">Multiplier x{room.game.scoreMultiplier || 1}</span>
             </div>
+          </div>
+          <div className="tip-row">
+            <div className="tip">Tip: Listen for top answers before buzzing.</div>
+            <div className="tip">Tip: Keep your phone awake to avoid missing turns.</div>
           </div>
           {room.game.question ? (
             <OptionGrid

@@ -4,6 +4,7 @@ import confetti from "canvas-confetti";
 import LandingPage from "./pages/LandingPage";
 import HostPage from "./pages/HostPage";
 import HostLoginPage from "./pages/HostLoginPage";
+import HowToPlayPage from "./pages/HowToPlayPage";
 import PlayerPage from "./pages/PlayerPage";
 
 const konami = [
@@ -40,6 +41,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/how-to-play" element={<HowToPlayPage />} />
       <Route path="/host-login" element={<HostLoginPage />} />
       <Route path="/room/:code/host" element={<HostPage />} />
       <Route path="/room/:code/player" element={<PlayerPage />} />
